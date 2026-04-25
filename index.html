@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>El canon escolar de Tamaulipas — Análisis de las escuelas con nombre de persona</title>
+<meta name="description" content="3,476 escuelas públicas de Tamaulipas llevan el nombre de una persona o personaje. Diez nombres concentran el imaginario." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" />
+<style>
+  :root {
+    --ink: #0A0A0A;
+    --paper: #FFFFFF;
+    --accent: #E63946;
+    --muted: #6B7280;
+    --rule: #111111;
+    --serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .editorial { font-family: var(--serif); font-feature-settings: "liga" on, "kern" on; letter-spacing: -0.01em; }
+  .accent-t { color: var(--accent); font-family: var(--serif); font-weight: 500; font-style: italic; }
+  .text-accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .ink-80 { color: rgba(10,10,10,0.8); }
+  .ink-60 { color: rgba(10,10,10,0.6); }
+  .ink-40 { color: rgba(10,10,10,0.4); }
+
+  .section {
+    padding: 6rem 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(10,10,10,0.15);
+  }
+  @media (min-width: 768px) { .section { padding: 9rem 2.5rem; } }
+
+  .reading { max-width: 72ch; }
+
+  /* Hero */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(10,10,10,0.15);
+  }
+  .hero-grid {
+    padding: 6rem 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      padding: 9rem 2.5rem;
+    }
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    line-height: 1.04;
+    margin: 0 0 2.5rem;
+    font-weight: 500;
+  }
+  .hero-lede {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    line-height: 1.2;
+    color: rgba(10,10,10,0.9);
+    max-width: 72ch;
+    margin: 0 0 2.5rem;
+    font-weight: 400;
+  }
+  .hero p.body {
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    color: rgba(10,10,10,0.8);
+    max-width: 72ch;
+    line-height: 1.65;
+  }
+  .hero-image {
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+  }
+  .hero-image img {
+    width: 100%;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+  .hero-image figcaption {
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(107,114,128,0.85);
+  }
+
+  .scroll-cue {
+    margin-top: 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .scroll-cue .line { height: 1px; width: 40px; background: rgba(10,10,10,0.4); }
+  .scroll-cue .label {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Section header */
+  .section-eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.875rem, 4vw, 3rem);
+    line-height: 1.08;
+    margin: 0 0 2rem;
+    font-weight: 500;
+    max-width: 72ch;
+  }
+  h2.section-title em { font-style: italic; }
+
+  .dropcap::first-letter {
+    font-family: var(--serif);
+    font-size: 3.25em;
+    line-height: 0.9;
+    float: left;
+    padding: 0.15em 0.1em 0 0;
+    font-weight: 500;
+  }
+
+  .lede {
+    font-family: var(--sans);
+    font-size: 1.125rem;
+    color: rgba(10,10,10,0.8);
+    max-width: 72ch;
+    line-height: 1.6;
+    margin: 0 0 1.5rem;
+  }
+
+  /* Top 10 grid */
+  .grid-rango {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2rem 0 2rem;
+  }
+  .top10 {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 3rem;
+  }
+  @media (min-width: 640px) { .top10 { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 768px) { .top10 { grid-template-columns: repeat(5, 1fr); } }
+
+  .card-portrait {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: var(--paper);
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .card-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .card-rank {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    font-family: var(--serif);
+    font-size: 12px;
+    color: rgba(10,10,10,0.5);
+    font-variant-numeric: tabular-nums;
+  }
+  .card h3 {
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    margin: 0 0 0.25rem;
+    font-weight: 500;
+  }
+  .card .meta {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 0.75rem;
+  }
+  .card .meta strong { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid;
+  }
+  .badge.tamps { border-color: var(--ink); color: var(--ink); }
+  .badge.mujer { border-color: var(--accent); color: var(--accent); }
+  .badge.extranjero { border-color: var(--muted); color: var(--muted); }
+
+  /* Stats — números editoriales */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 2rem;
+    margin: 3rem 0;
+  }
+  @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat .num {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 1;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .num.accent { color: var(--accent); }
+  .stat .label {
+    font-family: var(--sans);
+    font-size: 13px;
+    margin-top: 0.5rem;
+    color: rgba(10,10,10,0.75);
+    line-height: 1.4;
+  }
+
+  /* Two columns */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  @media (min-width: 768px) { .two-col { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+  /* Bar chart simple */
+  .barlist { list-style: none; padding: 0; margin: 0; }
+  .barlist li {
+    display: grid;
+    grid-template-columns: 14ch 1fr 4ch;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(10,10,10,0.08);
+  }
+  .barlist .name { font-family: var(--sans); font-size: 14px; }
+  .barlist .bar {
+    height: 8px;
+    background: var(--ink);
+  }
+  .barlist .bar.accent { background: var(--accent); }
+  .barlist .val { font-family: var(--serif); font-size: 1.125rem; font-variant-numeric: tabular-nums; text-align: right; }
+
+  /* Afirmación editorial destacada (cierre de sección) */
+  .pull {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.25;
+    font-weight: 500;
+    border-top: 1px solid rgba(10, 10, 10, 0.15);
+    padding-top: 2rem;
+    margin: 3rem 0;
+    max-width: 72ch;
+    color: var(--ink);
+  }
+
+  /* Lista de hallazgos */
+  .hallazgos { list-style: none; padding: 0; margin: 0; counter-reset: h; }
+  .hallazgos li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid rgba(10,10,10,0.15);
+  }
+  .hallazgos li:last-child { border-bottom: 1px solid rgba(10,10,10,0.15); }
+  .hallazgos .num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--accent);
+    font-style: italic;
+    counter-increment: h;
+  }
+  .hallazgos .num::before { content: counter(h, decimal-leading-zero); }
+  .hallazgos h3 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+    font-weight: 500;
+  }
+  .hallazgos p {
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    color: rgba(10,10,10,0.8);
+    margin: 0.5rem 0 0;
+    max-width: 60ch;
+  }
+  .hallazgos .strong { color: var(--ink); font-weight: 500; }
+
+  /* Tabla */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 1.5rem;
+  }
+  .tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+  }
+  .tabla th, .tabla td {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(10,10,10,0.1);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .tabla th {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .tabla td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  .tabla .name { font-family: var(--serif); font-size: 1rem; white-space: normal; }
+  @media (max-width: 640px) {
+    .tabla th, .tabla td { padding: 0.6rem 0.75rem; }
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  footer p { margin: 0.5rem 0; }
+
+  /* Fade in */
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-up { opacity: 0; transform: translateY(12px); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+    .fade-up.is-visible { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>
+        <span class="accent-t">T</span>amaulipas tiene
+        <span style="white-space:nowrap;">3,476 escuelas</span>
+        con nombre de persona.
+        <br />Diez nombres concentran la memoria escolar<span class="text-accent">.</span>
+      </h1>
+      <p class="body">
+        Este análisis lee la fachada de los planteles tamaulipecos como un archivo:
+        nombre por nombre, ocupación por ocupación, para descubrir quién está dentro
+        del aula antes de que entren los niños. Casi todos los nombrados murieron antes de 1920.
+      </p>
+      <p class="body" style="margin-top: 1.5rem;">
+        El análisis abarca 3,476 planteles de educación básica y media superior: 1,760 primarias, 915 preescolares, 549 secundarias, 99 bachilleratos y 153 planteles especializados (educación inicial, profesional, atención múltiple y formación para el trabajo).
+      </p>
+      <div class="scroll-cue">
+        <div class="line"></div>
+        <span class="label">Desliza para leer</span>
+      </div>
+    </div>
+    <figure class="hero-image">
+      <img src="imagenes/00-hero-fachada.png" alt="Fachada de escuela primaria tamaulipeca con retratos de personajes históricos" />
+      <figcaption>Fachada-tipo · ilustración del Atlas de los Héroes de Tamaulipas</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- SECCIÓN I — Top 10 -->
+<section class="section">
+  <header class="reading" style="margin-bottom: 4rem;">
+    <p class="section-eyebrow">Sección i · El canon en mosaico</p>
+    <h2 class="section-title">Quién está en la <em>fachada</em><span class="text-accent">.</span></h2>
+    <p class="lede dropcap">
+      De las 3,476 escuelas con nombre de persona, <strong class="strong">3,243</strong> apuntan a un individuo concreto.
+      El resto son conceptos colectivos (Niños Héroes, Insurgentes) o figuras religiosas.
+      Pero el canon real es muy estrecho: <strong class="strong">diez nombres concentran 590 menciones — uno de cada seis planteles</strong>.
+    </p>
+    <p class="lede">Son los rostros que los niños memorizan antes de aprender a leerlos.</p>
+  </header>
+
+  <p class="grid-rango">Del número 1 al 10 — de 87 escuelas a 38.</p>
+
+  <ul class="top10">
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/01-juarez.png" alt="Benito Juárez" />
+        <span class="card-rank">01</span>
+      </div>
+      <h3>Benito Juárez</h3>
+      <p class="meta"><strong>87</strong> escuelas · 33 municipios</p>
+      <div class="badges"></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/11-josefa-ortiz.png" alt="Josefa Ortiz de Domínguez" />
+        <span class="card-rank">02</span>
+      </div>
+      <h3>Josefa Ortiz de Domínguez</h3>
+      <p class="meta"><strong>67</strong> escuelas · 31 municipios</p>
+      <div class="badges"><span class="badge mujer">Mujer</span></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/02-hidalgo.png" alt="Miguel Hidalgo y Costilla" />
+        <span class="card-rank">03</span>
+      </div>
+      <h3>Miguel Hidalgo y Costilla</h3>
+      <p class="meta"><strong>67</strong> escuelas · 29 municipios</p>
+      <div class="badges"></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/04-zapata.png" alt="Emiliano Zapata" />
+        <span class="card-rank">04</span>
+      </div>
+      <h3>Emiliano Zapata</h3>
+      <p class="meta"><strong>65</strong> escuelas · 29 municipios</p>
+      <div class="badges"></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/06-cardenas-lazaro.png" alt="Lázaro Cárdenas del Río" />
+        <span class="card-rank">05</span>
+      </div>
+      <h3>Lázaro Cárdenas del Río</h3>
+      <p class="meta"><strong>51</strong> escuelas · 22 municipios</p>
+      <div class="badges"></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/03-morelos.png" alt="José María Morelos y Pavón" />
+        <span class="card-rank">06</span>
+      </div>
+      <h3>José María Morelos y Pavón</h3>
+      <p class="meta"><strong>47</strong> escuelas · 19 municipios</p>
+      <div class="badges"></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/16-aguirre-lauro.png" alt="Lauro Aguirre" />
+        <span class="card-rank">07</span>
+      </div>
+      <h3>Lauro Aguirre</h3>
+      <p class="meta"><strong>46</strong> escuelas · 24 municipios</p>
+      <div class="badges"><span class="badge tamps">Tamaulipas</span></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/19-sierra-justo.png" alt="Justo Sierra Méndez" />
+        <span class="card-rank">08</span>
+      </div>
+      <h3>Justo Sierra Méndez</h3>
+      <p class="meta"><strong>45</strong> escuelas · 24 municipios</p>
+      <div class="badges"></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/08-madero.png" alt="Francisco I. Madero" />
+        <span class="card-rank">09</span>
+      </div>
+      <h3>Francisco I. Madero</h3>
+      <p class="meta"><strong>39</strong> escuelas · 26 municipios</p>
+      <div class="badges"></div>
+    </li>
+    <li class="card">
+      <div class="card-portrait">
+        <img src="imagenes/05-guerrero-vicente.png" alt="Vicente Guerrero" />
+        <span class="card-rank">10</span>
+      </div>
+      <h3>Vicente Guerrero</h3>
+      <p class="meta"><strong>38</strong> escuelas · 21 municipios</p>
+      <div class="badges"></div>
+    </li>
+  </ul>
+</section>
+
+<!-- SECCIÓN II — Aritmética del top 10 -->
+<section class="section">
+  <header class="reading" style="margin-bottom: 3rem;">
+    <p class="section-eyebrow">Sección ii · Aritmética del canon</p>
+    <h2 class="section-title">Tres mujeres, tres extranjeros, tres tamaulipecos<span class="text-accent">.</span></h2>
+    <p class="lede dropcap">
+      Cuando se amplía el lente del top 10 al top 20, el sesgo se revela en simetría. De los veinte nombres más repetidos en las 3,476 escuelas tamaulipecas: <strong class="strong">tres son mujeres, tres son extranjeros, tres son tamaulipecos</strong>. El canon admite excepciones, pero solo en mínimas proporciones, y todas a la vez.
+    </p>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="num">3 / 20</div>
+      <p class="label">son mujeres</p>
+    </div>
+    <div class="stat">
+      <div class="num">3 / 20</div>
+      <p class="label">son extranjeros (educadores)</p>
+    </div>
+    <div class="stat">
+      <div class="num">3 / 20</div>
+      <p class="label">son tamaulipecos</p>
+    </div>
+    <div class="stat">
+      <div class="num accent">0 / 20</div>
+      <p class="label">siguen vivos</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN III — Tamaulipecos -->
+<section class="section">
+  <header class="reading" style="margin-bottom: 2.5rem;">
+    <p class="section-eyebrow">Sección iii · El espejo que casi no devuelve mirada</p>
+    <h2 class="section-title">Sólo un tamaulipeco entra al top diez<span class="text-accent">.</span></h2>
+    <p class="lede dropcap">
+      Si nadie del top 10 nació fuera del país, la pregunta natural es cuántos nacieron en Tamaulipas. De los diez nombres
+      más repetidos, sólo uno: el educador <strong class="strong">Lauro Aguirre</strong> (San Carlos, 1857 — CDMX, 1928),
+      con 46 escuelas a su nombre repartidas en 24 municipios.
+    </p>
+    <p class="lede">
+      Hay que bajar al top 20 para encontrar dos tamaulipecos más: Alberto Carrera Torres y Emilio Portes Gil. El imaginario es importado, no autorreferencial.
+    </p>
+  </header>
+
+  <p class="pull">
+    El estado nombra sus escuelas con los héroes de la nación, no con los suyos. Los hijos
+    aprenden la historia de México antes que la de Tamaulipas.
+  </p>
+</section>
+
+<!-- SECCIÓN IV — La paradoja educativa -->
+<section class="section">
+  <header class="reading" style="margin-bottom: 2.5rem;">
+    <p class="section-eyebrow">Sección iv · La paradoja del homenaje</p>
+    <h2 class="section-title">Las escuelas honran soldados<span class="text-accent">,</span> no maestros<span class="text-accent">.</span></h2>
+    <p class="lede dropcap">
+      <strong class="strong">Cuatro militares, cuatro políticos, dos maestros</strong>: la proporción del canon escolar resume su sesgo.
+      Sólo dos nombres del top 10 —Lauro Aguirre y Justo Sierra— vivieron y murieron como educadores.
+      El resto: caudillos. La escuela, que debiera ser el oficio del maestro, lleva el nombre del general.
+    </p>
+  </header>
+
+  <div class="two-col">
+    <div>
+      <p class="section-eyebrow">Educadores reales en el top 20</p>
+      <ul class="barlist">
+        <li><span class="name">Justo Sierra</span><span class="bar" style="width:100%"></span><span class="val">45</span></li>
+        <li><span class="name">Lauro Aguirre</span><span class="bar" style="width:100%"></span><span class="val">46</span></li>
+        <li><span class="name">M. Montessori</span><span class="bar" style="width:76%"></span><span class="val">35</span></li>
+        <li><span class="name">J. Vasconcelos</span><span class="bar" style="width:75%"></span><span class="val">34</span></li>
+        <li><span class="name">E. Castañeda</span><span class="bar" style="width:69%"></span><span class="val">31</span></li>
+        <li><span class="name">G. Mistral</span><span class="bar" style="width:67%"></span><span class="val">30</span></li>
+        <li><span class="name">J. Piaget</span><span class="bar" style="width:64%"></span><span class="val">29</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="section-eyebrow">Lectura</p>
+      <p class="lede">
+        Los educadores cargan con el resto del imaginario, pero entran al canon escolar
+        a partir del puesto 7. Tres de los siete educadores más nombrados son <strong class="strong">extranjeros</strong>:
+        Montessori italiana, Mistral chilena, Piaget suizo. La referencia educativa del estado es importada.
+      </p>
+      <p class="lede">
+        El maestro tamaulipeco se mira en pedagogos europeos y latinoamericanos antes que en sus propios fundadores.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN V — El imperio de los muertos -->
+<section class="section">
+  <header class="reading" style="margin-bottom: 2.5rem;">
+    <p class="section-eyebrow">Sección v · El reloj del canon</p>
+    <h2 class="section-title">Casi nadie del último medio siglo entra al canon<span class="text-accent">.</span></h2>
+    <p class="lede dropcap">
+      De los 20 nombres más repetidos, <strong class="strong">sólo cuatro vivieron mayoritariamente en el siglo XX</strong>. Y de esos cuatro, ninguno murió después de 1983. El más reciente: Miguel Alemán Valdés. Después: silencio.
+    </p>
+    <p class="lede">
+      El canon escolar tamaulipeco honra principalmente a generaciones anteriores a los abuelos del lector. Los maestros y maestras contemporáneos, los pensadores del siglo XXI, los líderes cívicos recientes — ninguno entra. La memoria oficial se detiene en los años 80.
+    </p>
+  </header>
+
+  <div class="table-wrap">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Personaje</th>
+        <th>Nacimiento</th>
+        <th>Muerte</th>
+        <th class="num">Edad</th>
+        <th>Ocupación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="name">Lázaro Cárdenas del Río</td><td>1895 · MX</td><td>1970</td><td class="num">75</td><td>Político/militar</td></tr>
+      <tr><td class="name">Emilio Portes Gil</td><td>1890 · MX</td><td>1978</td><td class="num">88</td><td>Político</td></tr>
+      <tr><td class="name">Jean Piaget</td><td>1896 · Suiza</td><td>1980</td><td class="num">84</td><td>Psicólogo/educador</td></tr>
+      <tr><td class="name">Miguel Alemán Valdés</td><td>1900 · MX</td><td>1983</td><td class="num">83</td><td>Político</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top: 1rem; font-family: var(--sans); font-size: 13px; color: var(--muted); max-width: 72ch;">
+    Los 16 nombres restantes del top 20 murieron antes de 1970, muchos en el siglo XIX (Hidalgo 1811, Morelos 1815, Guerrero 1831, Ortiz 1829).
+  </p>
+</section>
+
+<!-- SECCIÓN VI — Los conceptos colectivos -->
+<section class="section">
+  <header class="reading" style="margin-bottom: 2.5rem;">
+    <p class="section-eyebrow">Sección vi · Lo que no es persona</p>
+    <h2 class="section-title">Lo que no es persona también nombra escuelas<span class="text-accent">.</span></h2>
+    <p class="lede dropcap">
+      232 escuelas no llevan nombre de individuo: nombran a colectivos heroicos, gestas históricas o figuras religiosas. Los Niños Héroes encabezan este grupo con 42 menciones — más que muchos personajes individuales del top 20. Los excluimos del ranking nominal por una razón metodológica: 'Niños Héroes' no es una persona, es un mito colectivo. Mezclar mitos colectivos con biografías individuales obscurecería ambos análisis. Aquí los reportamos por separado.
+    </p>
+  </header>
+
+  <div>
+    <p class="section-eyebrow">Top conceptos colectivos</p>
+    <ul class="barlist" style="max-width: 36rem;">
+      <li><span class="name">Niños Héroes</span><span class="bar accent" style="width:100%"></span><span class="val">42</span></li>
+      <li><span class="name">Insurgentes</span><span class="bar" style="width:29%"></span><span class="val">12</span></li>
+      <li><span class="name">Hermanos…</span><span class="bar" style="width:24%"></span><span class="val">10</span></li>
+      <li><span class="name">Mártires de la Rev.</span><span class="bar" style="width:24%"></span><span class="val">10</span></li>
+      <li><span class="name">Héroe de Nacozari</span><span class="bar" style="width:14%"></span><span class="val">6</span></li>
+      <li><span class="name">Héroes de Chapult.</span><span class="bar" style="width:14%"></span><span class="val">6</span></li>
+      <li><span class="name">Libertadores</span><span class="bar" style="width:10%"></span><span class="val">4</span></li>
+    </ul>
+  </div>
+
+  <p class="lede" style="margin-top: 3rem; font-size: 1rem; color: var(--muted); max-width: 72ch;">
+    Catorce escuelas restantes llevan nombres explícitamente religiosos (San José, San Miguel, Santa Lucía y similares). Se excluyen del análisis nominal porque no constituyen homenaje a una persona en sentido biográfico.
+  </p>
+</section>
+
+<!-- APÉNDICE — Tabla maestra -->
+<section class="section" style="padding-top: 4rem;">
+  <hr style="border:0; border-top:1px solid rgba(10,10,10,0.2); width: 3rem; margin: 0 0 2.5rem;" />
+  <header class="reading" style="margin-bottom: 2.5rem;">
+    <p class="section-eyebrow" style="font-style: italic;">Apéndice · El top 10 a una mirada</p>
+    <h2 class="section-title">Tabla maestra<span class="text-accent">.</span></h2>
+  </header>
+
+  <div class="table-wrap">
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Personaje</th>
+        <th class="num">Escuelas</th>
+        <th class="num">Municipios</th>
+        <th>Género</th>
+        <th>Origen</th>
+        <th>Ocupación</th>
+        <th>Época</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">01</td><td class="name">Benito Juárez</td><td class="num">87</td><td class="num">33</td><td>Hombre</td><td>Oaxaca · MX</td><td>Político</td><td>Reforma</td></tr>
+      <tr><td class="num">02</td><td class="name">Josefa Ortiz de Domínguez</td><td class="num">67</td><td class="num">31</td><td>Mujer</td><td>Michoacán · MX</td><td>Política</td><td>Independencia</td></tr>
+      <tr><td class="num">03</td><td class="name">Miguel Hidalgo y Costilla</td><td class="num">67</td><td class="num">29</td><td>Hombre</td><td>Guanajuato · MX</td><td>Religioso/militar</td><td>Independencia</td></tr>
+      <tr><td class="num">04</td><td class="name">Emiliano Zapata</td><td class="num">65</td><td class="num">29</td><td>Hombre</td><td>Morelos · MX</td><td>Militar</td><td>Revolución</td></tr>
+      <tr><td class="num">05</td><td class="name">Lázaro Cárdenas del Río</td><td class="num">51</td><td class="num">22</td><td>Hombre</td><td>Michoacán · MX</td><td>Político/militar</td><td>Posrevolución</td></tr>
+      <tr><td class="num">06</td><td class="name">José María Morelos y Pavón</td><td class="num">47</td><td class="num">19</td><td>Hombre</td><td>Michoacán · MX</td><td>Religioso/militar</td><td>Independencia</td></tr>
+      <tr><td class="num">07</td><td class="name">Lauro Aguirre</td><td class="num">46</td><td class="num">24</td><td>Hombre</td><td>Tamaulipas · MX</td><td>Educador</td><td>Porfiriato</td></tr>
+      <tr><td class="num">08</td><td class="name">Justo Sierra Méndez</td><td class="num">45</td><td class="num">24</td><td>Hombre</td><td>Campeche · MX</td><td>Educador</td><td>Porfiriato</td></tr>
+      <tr><td class="num">09</td><td class="name">Francisco I. Madero</td><td class="num">39</td><td class="num">26</td><td>Hombre</td><td>Coahuila · MX</td><td>Político</td><td>Revolución</td></tr>
+      <tr><td class="num">10</td><td class="name">Vicente Guerrero</td><td class="num">38</td><td class="num">21</td><td>Hombre</td><td>Guerrero · MX</td><td>Militar/político</td><td>Independencia</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top: 1rem; font-family: var(--sans); font-size: 13px; color: var(--muted); max-width: 72ch;">
+    Empate técnico en el puesto 10: Adolfo López Mateos (Estado de México, 1908 — CDMX, 1969) suma también 38 escuelas en 23 municipios. La tabla y el mosaico ilustran sólo a Vicente Guerrero por economía visual.
+  </p>
+</section>
+
+<footer>
+  <p><strong>Fuente:</strong> 3,476 planteles de educación pública y particular en Tamaulipas, extraídos del Atlas Digital de la Secretaría de Educación de Tamaulipas mediante scraping y posteriormente clasificados como "con nombre de persona o personaje" según criterios definidos por el autor. Los datos provienen del portal público de la SET pero no constituyen una entrega oficial de la dependencia.</p>
+  <p><strong>Método:</strong> normalización de variantes (Lic., Prof., apellidos sueltos), unificación de aliases (La Corregidora → Josefa Ortiz, Cri-Cri → Gabilondo Soler) y separación analítica de conceptos colectivos y figuras religiosas. Pipeline en <code>extraer_personas.py</code>.</p>
+  <p><strong>Cobertura:</strong> el análisis cruzado de género, origen, ocupación, época y forma de muerte está verificado para los 10 personajes con mayor frecuencia. El dataset contiene 3,476 escuelas con nombre de persona/personaje. La agrupación por aliases canónicos rinde aproximadamente 1,500 nombres únicos antes de normalización adicional.</p>
+  <p><strong>Ilustraciones:</strong> propias.</p>
+  <p style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(10,10,10,0.15); line-height: 1.7;">
+    <span style="font-weight: 500; color: var(--ink);">Análisis y diseño</span><br>
+    <span style="font-weight: 500; color: var(--ink);">Raúl Gabino Quilantán</span><br>
+    <a href="mailto:raulgabino@gmail.com" style="color: var(--ink);">raulgabino@gmail.com</a><br>
+    Tamaulipas · 25 abril 2026
+  </p>
+</footer>
+
+<script>
+  // Fade-up sencillo
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section, .top10 li').forEach(el => {
+    el.classList.add('fade-up'); io.observe(el);
+  });
+</script>
+
+</body>
+</html>
